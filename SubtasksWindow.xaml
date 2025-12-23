@@ -1,0 +1,139 @@
+﻿<Window x:Class="TaskManager.SubtasksWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TaskManager"
+        mc:Ignorable="d"
+        Title="Subtasks" Height="245" Width="445">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="{Binding Title}"
+                   FontSize="16"
+                   FontWeight="SemiBold"
+                   Margin="4"/>
+
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding subtaskColls}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  EnableRowVirtualization="False"
+                  RowEditEnding="DataGrid_RowEditEnding">
+
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Setter Property="DetailsVisibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsExpanded}" Value="True">
+                            <Setter Property="DetailsVisibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn IsReadOnly="True" Width="40" Binding="{Binding Num}">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="TextAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+
+                <DataGridTextColumn
+                    Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                    Width="*"
+                    IsReadOnly="False"/>
+
+
+                <DataGridTemplateColumn IsReadOnly="True" Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Width="32"
+                                    Height="32">
+                                <Button Content="{Binding ExpandIcon}"
+                                        Padding="0"
+                                        Click="DescriptionBtn_Click"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+            </DataGrid.Columns>
+
+            <DataGrid.RowDetailsTemplate>
+                <DataTemplate>
+                    <Border Background="#F3F3F3"
+                Padding="8"
+                Margin="0,0,0,6">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0"
+                                       Text="{Binding Description}"
+                                       FontStyle="Italic"
+                                       Margin="0,0,0,6"
+                                       MouseLeftButtonUp="Description_MouseClick"
+                                       MouseRightButtonUp="Description_MouseClick">
+                                <TextBlock.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Edit description"
+                                                  Click="EditDescription_Click"/>
+                                        <MenuItem Header="Edit date"
+                                                  Click="EditDate_Click"/>
+                                    </ContextMenu>
+                                </TextBlock.ContextMenu>
+                            </TextBlock>
+
+
+                            <Grid Grid.Row="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="3*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Text="{Binding TextDate}"
+                                           MouseLeftButtonUp="Date_MouseClick"
+                                           MouseRightButtonUp="Date_MouseClick">
+                                    <TextBlock.ContextMenu>
+                                        <ContextMenu>
+                                            <MenuItem Header="Edit description"
+                                                      Click="EditDescription_Click"/>
+                                            <MenuItem Header="Edit date"
+                                                      Click="EditDate_Click"/>
+                                        </ContextMenu>
+                                    </TextBlock.ContextMenu>
+                                </TextBlock>
+
+                                <Button Grid.Column="1"
+                            Content="{Binding Status}"
+                            Click="StatusSwap_Click"
+                            VerticalAlignment="Center"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </DataGrid.RowDetailsTemplate>
+
+
+        </DataGrid>
+
+        <Button Grid.Row="2"
+                Content="+ Add subtask"
+                Height="32"
+                Click="AddSubtask_Click"/>
+    </Grid>
+</Window>
